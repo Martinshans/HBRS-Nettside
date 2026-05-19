@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HBRS Portal — Redaktørverktøy</title>
+<style>
+  :root {
+    --c-primary-900: #12403C;
+    --c-primary-700: #2E5E5A;
+    --c-primary-500: #4A847E;
+    --c-primary-300: #9EC3BE;
+    --c-primary-100: #DCEBE8;
+    --c-primary-50:  #EEF5F3;
+    --c-accent-700: #B86A4E;
+    --c-accent-500: #E8906E;
+    --c-accent-300: #F4C2AC;
+    --c-accent-100: #FBE6DC;
+    --c-neutral-900: #1F2A2A;
+    --c-neutral-700: #3D4B4A;
+    --c-neutral-500: #6B7A79;
+    --c-neutral-300: #C2CCCB;
+    --c-neutral-200: #E1E7E6;
+    --c-neutral-100: #F2F4F3;
+    --c-neutral-50:  #FAF7F2;
+    --c-white: #FFFFFF;
+    --c-success: #3F7D5C;
+    --c-warning: #C78A2E;
+    --c-danger:  #B84848;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    --fs-xs: 11px;
+    --fs-sm: 13px;
+    --fs-base: 14px;
+    --fs-md: 15px;
+    --fs-lg: 17px;
+    --fs-xl: 20px;
+    --fs-2xl: 26px;
+    --fs-3xl: 32px;
+
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+    --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+    --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 14px; --r-full: 999px;
+
+    --sh-sm: 0 1px 2px rgba(18,64,60,0.06);
+    --sh-md: 0 4px 14px rgba(18,64,60,0.08);
+    --sh-lg: 0 12px 36px rgba(18,64,60,0.12);
+
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --sidebar-w: 240px;
+    --topbar-h: 60px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    color: var(--c-neutral-900);
+    background: var(--c-neutral-50);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea, select { font-family: inherit; }
+  button { cursor: pointer; border: 0; background: transparent; }
+  a { color: var(--c-primary-700); }
+
+  /* ============ LOGIN SCREEN ============ */
+  .login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 800px 400px at 50% 100%, rgba(232,144,110,0.18) 0%, transparent 65%),
+      linear-gradient(180deg, var(--c-primary-900) 0%, #0E3532 100%);
+    padding: var(--s-6);
+  }
+  .login-card {
+    background: var(--c-white);
+    border-radius: var(--r-xl);
+    padding: var(--s-12) var(--s-10);
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--sh-lg);
+  }
+  .login-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin-bottom: var(--s-8);
+  }
+  .login-logo-mark {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--c-primary-700), var(--c-primary-500));
+    display: grid; place-items: center;
+    color: var(--c-white);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+  }
+  .login-logo-text strong {
+    display: block;
+    font-size: var(--fs-md);
+    color: var(--c-neutral-900);
+  }
+  .login-logo-text small {
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .login h1 {
+    font-size: var(--fs-2xl);
+    margin: 0 0 var(--s-2);
+    color: var(--c-neutral-900);
+  }
+  .login p { color: var(--c-neutral-700); margin: 0 0 var(--s-8); font-size: var(--fs-sm); }
+  .field { margin-bottom: var(--s-4); }
+  .field label {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    margin-bottom: var(--s-2);
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--c-neutral-200);
+    border-radius: var(--r-md);
+    font-size: var(--fs-base);
+    color: var(--c-neutral-900);
+    background: var(--c-white);
+    transition: border-color 120ms var(--ease);
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--c-primary-500);
+    box-shadow: 0 0 0 3px var(--c-primary-100);
+  }
+  .field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--s-6);
+    font-size: var(--fs-sm);
+  }
+  .login-bottom {
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--c-neutral-100);
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    text-align: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    padding: 10px 18px;
+    border-radius: var(--r-md);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: all 120ms var(--ease);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .btn-primary { background: var(--c-primary-700); color: var(--c-white); }
+  .btn-primary:hover { background: var(--c-primary-900); }
+  .btn-secondary { background: var(--c-white); color: var(--c-primary-900); border-color: var(--c-neutral-200); }
+  .btn-secondary:hover { border-color: var(--c-primary-500); }
+  .btn-ghost { background: transparent; color: var(--c-primary-900); }
+  .btn-ghost:hover { background: var(--c-neutral-100); }
+  .btn-danger { background: var(--c-danger); color: var(--c-white); }
+  .btn-accent { background: var(--c-accent-500); color: var(--c-white); }
+  .btn-accent:hover { background: var(--c-accent-700); }
+  .btn-sm { padding: 6px 12px; font-size: var(--fs-xs); }
+  .btn-block { width: 100%; }
+
+  /* ============ MAIN APP LAYOUT ============ */
+  .app { display: none; min-height: 100vh; }
+  .app.active { display: grid; grid-template-columns: var(--sidebar-w) 1fr; }
+
+  .sidebar {
+    background: var(--c-primary-900);
+    color: var(--c-primary-100);
+    padding: var(--s-5) var(--s-3) var(--s-5);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 0 var(--s-3) var(--s-6);
+    margin-bottom: var(--s-4);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+  }
+  .sidebar-logo-mark {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--c-accent-500);
+    display: grid; place-items: center;
+    color: var(--c-white);
+    font-weight: 700;
+    font-size: var(--fs-md);
+    flex-shrink: 0;
+  }
+  .sidebar-logo-text strong { display: block; font-size: var(--fs-base); color: var(--c-white); }
+  .sidebar-logo-text small {
+    font-size: 10px;
+    color: var(--c-primary-300);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sidebar-section {
+    font-size: 10px;
+    color: var(--c-primary-300);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: var(--s-4) var(--s-3) var(--s-2);
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 8px 12px;
+    border-radius: var(--r-md);
+    color: var(--c-primary-100);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    transition: all 120ms var(--ease);
+    text-decoration: none;
+  }
+  .sidebar-link:hover {
+    background: rgba(255,255,255,0.06);
+    color: var(--c-white);
+  }
+  .sidebar-link.active {
+    background: rgba(255,255,255,0.12);
+    color: var(--c-white);
+    font-weight: 600;
+  }
+  .sidebar-icon {
+    width: 18px; height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .sidebar-count {
+    margin-left: auto;
+    background: rgba(255,255,255,0.1);
+    color: var(--c-primary-100);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: var(--r-full);
+    font-weight: 600;
+  }
+  .sidebar-user {
+    margin-top: auto;
+    padding-top: var(--s-4);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    cursor: pointer;
+    padding: var(--s-3);
+    border-radius: var(--r-md);
+    transition: background 120ms var(--ease);
+  }
+  .sidebar-user:hover { background: rgba(255,255,255,0.06); }
+  .user-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--c-accent-500);
+    color: var(--c-white);
+    display: grid; place-items: center;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .user-info { line-height: 1.2; min-width: 0; }
+  .user-info strong { color: var(--c-white); font-size: var(--fs-sm); display: block; }
+  .user-info small { color: var(--c-primary-300); font-size: 11px; }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    height: var(--topbar-h);
+    background: var(--c-white);
+    border-bottom: 1px solid var(--c-neutral-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--s-6);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--fs-sm);
+    color: var(--c-neutral-500);
+  }
+  .breadcrumb a {
+    color: var(--c-neutral-500);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .breadcrumb a:hover { color: var(--c-primary-700); }
+  .breadcrumb strong { color: var(--c-neutral-900); }
+  .breadcrumb .sep { color: var(--c-neutral-300); }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .topbar-search {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 6px 10px;
+    background: var(--c-neutral-100);
+    border-radius: var(--r-md);
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    cursor: pointer;
+  }
+  .topbar-search kbd {
+    font-family: inherit;
+    font-size: 10px;
+    padding: 1px 5px;
+    background: var(--c-white);
+    border-radius: 3px;
+    border: 1px solid var(--c-neutral-200);
+  }
+  .topbar-icon-btn {
+    width: 34px; height: 34px;
+    border-radius: var(--r-md);
+    display: grid; place-items: center;
+    color: var(--c-neutral-700);
+    font-size: 16px;
+    position: relative;
+  }
+  .topbar-icon-btn:hover { background: var(--c-neutral-100); }
+  .topbar-icon-btn .dot {
+    position: absolute;
+    top: 6px; right: 6px;
+    width: 7px; height: 7px;
+    background: var(--c-accent-500);
+    border-radius: 50%;
+    border: 1.5px solid var(--c-white);
+  }
+
+  /* ============ CONTENT AREA ============ */
+  .content { padding: var(--s-8); }
+  .content-narrow { max-width: 1280px; margin: 0 auto; }
+
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: var(--s-6);
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  .page-head h1 {
+    font-size: var(--fs-2xl);
+    margin: 0 0 var(--s-1);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .page-head p {
+    font-size: var(--fs-sm);
+    color: var(--c-neutral-500);
+    margin: 0;
+  }
+  .page-actions { display: flex; gap: var(--s-2); }
+
+  /* ============ DASHBOARD ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    margin-bottom: var(--s-8);
+  }
+  .stat-card {
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-lg);
+    padding: var(--s-5);
+  }
+  .stat-card .label {
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: var(--s-2);
+  }
+  .stat-card .number {
+    font-size: var(--fs-3xl);
+    font-weight: 700;
+    color: var(--c-neutral-900);
+    line-height: 1;
+  }
+  .stat-card .trend {
+    font-size: var(--fs-xs);
+    color: var(--c-success);
+    margin-top: var(--s-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .stat-card .trend.down { color: var(--c-warning); }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--s-5);
+  }
+  .panel {
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid var(--c-neutral-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .panel-head h3 {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: 600;
+  }
+  .panel-head a {
+    font-size: var(--fs-xs);
+    color: var(--c-primary-700);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .activity-item {
+    padding: var(--s-3) var(--s-5);
+    display: flex;
+    gap: var(--s-3);
+    border-bottom: 1px solid var(--c-neutral-100);
+    align-items: flex-start;
+  }
+  .activity-item:last-child { border-bottom: 0; }
+  .activity-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--c-primary-100);
+    color: var(--c-primary-900);
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .activity-content { flex: 1; font-size: var(--fs-sm); line-height: 1.4; }
+  .activity-content strong { color: var(--c-neutral-900); }
+  .activity-content .meta {
+    font-size: 11px;
+    color: var(--c-neutral-500);
+    margin-top: 2px;
+  }
+  .activity-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: var(--r-sm);
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--c-primary-100);
+    color: var(--c-primary-900);
+  }
+
+  .quick-list {
+    padding: var(--s-3);
+  }
+  .quick-action {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .quick-action:hover { background: var(--c-neutral-100); }
+  .quick-icon {
+    width: 36px; height: 36px;
+    border-radius: var(--r-md);
+    background: var(--c-primary-100);
+    color: var(--c-primary-700);
+    display: grid; place-items: center;
+    font-size: var(--fs-md);
+    flex-shrink: 0;
+  }
+  .quick-icon.accent { background: var(--c-accent-100); color: var(--c-accent-700); }
+  .quick-action strong { display: block; font-size: var(--fs-sm); }
+  .quick-action small { font-size: 11px; color: var(--c-neutral-500); }
+
+  /* ============ LIST/TABLE VIEW ============ */
+  .filter-bar {
+    display: flex;
+    gap: var(--s-3);
+    align-items: center;
+    margin-bottom: var(--s-4);
+    flex-wrap: wrap;
+  }
+  .search-input {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-md);
+    padding: 7px 12px;
+    flex: 1;
+    max-width: 360px;
+  }
+  .search-input input {
+    border: 0;
+    outline: 0;
+    flex: 1;
+    font-size: var(--fs-sm);
+    background: transparent;
+  }
+  .filter-pill {
+    padding: 6px 12px;
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-md);
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-700);
+    cursor: pointer;
+  }
+  .filter-pill:hover { border-color: var(--c-primary-300); }
+  .filter-pill.active {
+    background: var(--c-primary-100);
+    color: var(--c-primary-900);
+    border-color: var(--c-primary-300);
+  }
+
+  .table {
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .table-head, .table-row {
+    display: grid;
+    grid-template-columns: 1fr 110px 130px 110px 110px 50px;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-5);
+    align-items: center;
+    font-size: var(--fs-sm);
+  }
+  .table-head {
+    background: var(--c-neutral-50);
+    border-bottom: 1px solid var(--c-neutral-200);
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .table-row {
+    border-bottom: 1px solid var(--c-neutral-100);
+    cursor: pointer;
+    transition: background 100ms var(--ease);
+  }
+  .table-row:hover { background: var(--c-neutral-50); }
+  .table-row:last-child { border-bottom: 0; }
+  .row-title {
+    font-weight: 600;
+    color: var(--c-neutral-900);
+  }
+  .row-title small {
+    display: block;
+    font-weight: 400;
+    color: var(--c-neutral-500);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: var(--r-full);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .status-badge::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+  }
+  .status-published { background: #E8F2EB; color: var(--c-success); }
+  .status-published::before { background: var(--c-success); }
+  .status-draft { background: var(--c-neutral-100); color: var(--c-neutral-700); }
+  .status-draft::before { background: var(--c-neutral-500); }
+  .status-scheduled { background: #FAF0DA; color: var(--c-warning); }
+  .status-scheduled::before { background: var(--c-warning); }
+  .status-review { background: #EAF1F8; color: #3E6D9E; }
+  .status-review::before { background: #3E6D9E; }
+
+  .audience-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .aud-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: var(--r-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .aud-ung { background: #F6E4EE; color: #8E4B6E; }
+  .aud-vok { background: var(--c-primary-100); color: var(--c-primary-900); }
+  .aud-par { background: var(--c-accent-100); color: var(--c-accent-700); }
+  .aud-fag { background: #E2E9F2; color: #2E4A70; }
+
+  .row-actions {
+    display: flex;
+    justify-content: flex-end;
+    color: var(--c-neutral-500);
+  }
+  .row-actions button {
+    padding: 4px 6px;
+    border-radius: var(--r-sm);
+    color: var(--c-neutral-500);
+  }
+  .row-actions button:hover { background: var(--c-neutral-100); color: var(--c-neutral-900); }
+
+  /* ============ ARTICLE EDITOR ============ */
+  .editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--s-6);
+    align-items: start;
+  }
+  .editor-main {
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .editor-toolbar {
+    display: flex;
+    gap: 2px;
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--c-neutral-200);
+    background: var(--c-neutral-50);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tb-btn {
+    width: 32px; height: 32px;
+    border-radius: var(--r-sm);
+    display: grid; place-items: center;
+    color: var(--c-neutral-700);
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .tb-btn:hover { background: var(--c-neutral-100); color: var(--c-neutral-900); }
+  .tb-btn.active { background: var(--c-primary-100); color: var(--c-primary-900); }
+  .tb-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--c-neutral-200);
+    margin: 0 4px;
+  }
+  .tb-select {
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-sm);
+    color: var(--c-neutral-700);
+    cursor: pointer;
+    border-radius: var(--r-sm);
+  }
+  .tb-select:hover { background: var(--c-neutral-100); }
+
+  .editor-body { padding: var(--s-8) var(--s-10); min-height: 600px; }
+  .editor-title {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--c-neutral-900);
+    margin-bottom: var(--s-3);
+    background: transparent;
+    letter-spacing: -0.02em;
+  }
+  .editor-title::placeholder { color: var(--c-neutral-300); }
+  .editor-slug {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--c-neutral-500);
+    font-size: var(--fs-sm);
+    margin-bottom: var(--s-6);
+  }
+  .editor-slug input {
+    border: 0;
+    background: transparent;
+    color: var(--c-primary-700);
+    outline: 0;
+    font-size: var(--fs-sm);
+    flex: 1;
+  }
+  .editor-ingress {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    color: var(--c-neutral-700);
+    margin-bottom: var(--s-8);
+    resize: none;
+    background: transparent;
+    font-family: inherit;
+    font-style: italic;
+  }
+  .editor-ingress::placeholder { color: var(--c-neutral-300); }
+
+  .editor-content {
+    font-size: var(--fs-md);
+    line-height: 1.7;
+    color: var(--c-neutral-900);
+    min-height: 400px;
+    outline: 0;
+  }
+  .editor-content h2 { font-size: var(--fs-xl); font-weight: 700; margin: var(--s-8) 0 var(--s-3); }
+  .editor-content h3 { font-size: var(--fs-lg); font-weight: 600; margin: var(--s-6) 0 var(--s-2); }
+  .editor-content p { margin: 0 0 var(--s-4); }
+  .editor-content blockquote {
+    border-left: 3px solid var(--c-accent-500);
+    padding: var(--s-2) var(--s-4);
+    margin: var(--s-4) 0;
+    color: var(--c-neutral-700);
+    font-style: italic;
+  }
+  .editor-content ul { padding-left: 20px; margin: 0 0 var(--s-4); }
+  .editor-content li { margin-bottom: 6px; }
+  .editor-content a { color: var(--c-primary-700); }
+
+  /* Sidebar in editor */
+  .editor-sidebar {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--s-6));
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .es-card {
+    background: var(--c-white);
+    border: 1px solid var(--c-neutral-200);
+    border-radius: var(--r-lg);
+    padding: var(--s-4) var(--s-5);
+  }
+  .es-card h4 {
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-neutral-500);
+    font-weight: 600;
+  }
+  .es-status-row {
+    display: flex;
+    gap: var(--s-2);
+    margin-bottom: var(--s-3);
+  }
+  .es-status-pill {
+    padding: 6px 10px;
+    border-radius: var(--r-md);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    border: 1px solid var(--c-neutral-200);
+    color: var(--c-neutral-700);
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+  }
+  .es-status-pill.active {
+    background: var(--c-primary-100);
+    color: var(--c-primary-900);
+    border-color: var(--c-primary-300);
+  }
+  .es-meta {
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    line-height: 1.6;
+  }
+  .es-meta strong { color: var(--c-neutral-900); font-weight: 600; }
+  .es-field { margin-bottom: var(--s-3); }
+  .es-field:last-child { margin-bottom: 0; }
+  .es-field label {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-700);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .es-checkbox-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .es-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    background: var(--c-neutral-100);
+    border-radius: var(--r-full);
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-weight: 500;
+  }
+  .es-checkbox.checked {
+    background: var(--c-primary-700);
+    color: var(--c-white);
+  }
+  .es-image-upload {
+    border: 2px dashed var(--c-neutral-300);
+    border-radius: var(--r-md);
+    padding: var(--s-5) var(--s-3);
+    text-align: center;
+    color: var(--c-neutral-500);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    transition: all 120ms var(--ease);
+  }
+  .es-image-upload:hover {
+    border-color: var(--c-primary-500);
+    color: var(--c-primary-700);
+    background: var(--c-primary-50);
+  }
+
+  .es-version-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--c-neutral-100);
+    font-size: var(--fs-xs);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .es-version-item:last-child { border-bottom: 0; }
+  .es-version-item span { color: var(--c-neutral-700); }
+  .es-version-item time { color: var(--c-neutral-500); }
+  .es-version-item button { color: var(--c-primary-700); font-size: 11px; }
+
+  .editor-footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--c-white);
+    border-top: 1px solid var(--c-neutral-200);
+    padding: var(--s-3) var(--s-5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--s-6);
+  }
+  .editor-footer-left {
+    font-size: var(--fs-xs);
+    color: var(--c-neutral-500);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .editor-footer-left .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c-success); }
+  .editor-footer-actions {
+    display: flex;
+    gap: var(--s-2);
+  }
+
+  /* ============ USERS PAGE ============ */
+  .user-table .table-head, .user-table .table-row {
+    grid-template-columns: 50px 1fr 1fr 130px 130px 100px 50px;
+  }
+  .role-badge {
+    padding: 2px 9px;
+    border-radius: var(--r-full);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--c-accent-100);
+    color: var(--c-accent-700);
+  }
+  .role-badge.admin { background: var(--c-primary-900); color: var(--c-primary-100); }
+  .role-badge.editor { background: var(--c-primary-100); color: var(--c-primary-900); }
+  .role-badge.contributor { background: var(--c-neutral-100); color: var(--c-neutral-700); }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    bottom: var(--s-6);
+    right: var(--s-6);
+    background: var(--c-neutral-900);
+    color: var(--c-white);
+    padding: var(--s-3) var(--s-5);
+    border-radius: var(--r-md);
+    font-size: var(--fs-sm);
+    box-shadow: var(--sh-lg);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 220ms var(--ease);
+    pointer-events: none;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast::before { content: "✓"; color: var(--c-success); font-weight: 700; }
+
+  /* ============ VIEWS ============ */
+  .view { display: none; }
+  .view.active { display: block; animation: fade-in 200ms var(--ease); }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-mark">H</div>
+      <div class="login-logo-text">
+        <strong>HBRS</strong>
+        <small>Redaktørportal</small>
+      </div>
+    </div>
+    <h1>Velkommen tilbake.</h1>
+    <p>Logg inn for å skrive, redigere og publisere innhold.</p>
+
+    <form onsubmit="event.preventDefault(); login();">
+      <div class="field">
+        <label>E-post</label>
+        <input type="email" value="christin@hbrs.no" />
+      </div>
+      <div class="field">
+        <label>Passord</label>
+        <input type="password" value="••••••••••••" />
+      </div>
+      <div class="field-row">
+        <label style="display:inline-flex; gap:6px; align-items:center; cursor:pointer; font-weight: 400;">
+          <input type="checkbox" checked /> Husk meg
+        </label>
+        <a style="cursor:pointer;">Glemt passord?</a>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Logg inn</button>
+    </form>
+
+    <div class="login-bottom">
+      Beskyttet av to-faktor-autentisering · GDPR-kompatibel · EU-hosting
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div class="app" id="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" onclick="showView('dashboard')">
+      <div class="sidebar-logo-mark">H</div>
+      <div class="sidebar-logo-text">
+        <strong>HBRS Portal</strong>
+        <small>Redaktørverktøy</small>
+      </div>
+    </div>
+
+    <div class="sidebar-section">Generelt</div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link active" data-view="dashboard" onclick="showView('dashboard')">
+        <span class="sidebar-icon">◰</span> Dashboard
+      </a>
+    </nav>
+
+    <div class="sidebar-section">Innhold</div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link" data-view="articles" onclick="showView('articles')">
+        <span class="sidebar-icon">📄</span> Artikler <span class="sidebar-count">128</span>
+      </a>
+      <a class="sidebar-link" data-view="places" onclick="showView('places')">
+        <span class="sidebar-icon">📍</span> Behandlingssteder <span class="sidebar-count">14</span>
+      </a>
+      <a class="sidebar-link" data-view="events" onclick="showView('events')">
+        <span class="sidebar-icon">🗓</span> Arrangementer <span class="sidebar-count">23</span>
+      </a>
+      <a class="sidebar-link" data-view="stories" onclick="showView('stories')">
+        <span class="sidebar-icon">♡</span> Historier <span class="sidebar-count">31</span>
+      </a>
+      <a class="sidebar-link" data-view="resources" onclick="showView('resources')">
+        <span class="sidebar-icon">📚</span> Ressurser <span class="sidebar-count">87</span>
+      </a>
+      <a class="sidebar-link" data-view="media" onclick="showView('media')">
+        <span class="sidebar-icon">🖼</span> Mediabibliotek
+      </a>
+    </nav>
+
+    <div class="sidebar-section">System</div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link" data-view="users" onclick="showView('users')">
+        <span class="sidebar-icon">👥</span> Brukere
+      </a>
+      <a class="sidebar-link" data-view="settings" onclick="showView('settings')">
+        <span class="sidebar-icon">⚙</span> Innstillinger
+      </a>
+    </nav>
+
+    <div class="sidebar-user" onclick="logout()">
+      <div class="user-avatar">CS</div>
+      <div class="user-info">
+        <strong>Christin S.</strong>
+        <small>Administrator</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="breadcrumb" id="breadcrumb">
+        <a onclick="showView('dashboard')">HBRS Portal</a>
+        <span class="sep">›</span>
+        <strong>Dashboard</strong>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          🔍 Søk... <kbd>⌘K</kbd>
+        </div>
+        <button class="topbar-icon-btn" title="Varsler">🔔<span class="dot"></span></button>
+        <button class="topbar-icon-btn" title="Hjelp">?</button>
+      </div>
+    </header>
+
+    <!-- ============ VIEW: DASHBOARD ============ -->
+    <div class="view active" id="view-dashboard">
+      <div class="content">
+        <div class="content-narrow">
+          <div class="page-head">
+            <div>
+              <h1>Hei, Christin 👋</h1>
+              <p>Her er det som har skjedd siden sist du var innom.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary">Forhåndsvis siden</button>
+              <button class="btn btn-primary" onclick="showView('editor')">+ Ny artikkel</button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="label">Publisert</div>
+              <div class="number">128</div>
+              <div class="trend">↑ 12 denne måneden</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Utkast</div>
+              <div class="number">17</div>
+              <div class="trend">↑ 4 nye</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Aktive bidragsytere</div>
+              <div class="number">9</div>
+              <div class="trend">↑ 2 nye i mars</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Visninger / uke</div>
+              <div class="number">14.2k</div>
+              <div class="trend">↑ 8 % vs forrige uke</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Siste aktivitet</h3>
+                <a>Se alt →</a>
+              </div>
+              <div class="activity-item">
+                <div class="activity-avatar">EK</div>
+                <div class="activity-content">
+                  <strong>Eivind K.</strong> publiserte <em>«Når barnet ditt forteller»</em>
+                  <div class="meta">
+                    <span class="activity-tag">Artikkel</span> · for 12 minutter siden
+                  </div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-avatar">CS</div>
+                <div class="activity-content">
+                  <strong>Du</strong> oppdaterte <em>«Veien til utredning»</em>
+                  <div class="meta">
+                    <span class="activity-tag">Artikkel</span> · for 2 timer siden
+                  </div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-avatar">MB</div>
+                <div class="activity-content">
+                  <strong>Mikael B.</strong> ba om gjennomgang av <em>«Hormonbehandling — hva, når, hvorfor»</em>
+                  <div class="meta">
+                    <span class="activity-tag">Til gjennomgang</span> · i går
+                  </div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-avatar">AS</div>
+                <div class="activity-content">
+                  <strong>Astrid S.</strong> opprettet utkast: <em>«Tre myter om kjønnsinkongruens»</em>
+                  <div class="meta">
+                    <span class="activity-tag">Utkast</span> · 2 dager siden
+                  </div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-avatar">EK</div>
+                <div class="activity-content">
+                  <strong>Eivind K.</strong> la til 4 nye behandlingssteder for Region Vest
+                  <div class="meta">
+                    <span class="activity-tag">Steder</span> · 3 dager siden
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Hurtighandlinger</h3>
+              </div>
+              <div class="quick-list">
+                <a class="quick-action" onclick="showView('editor')">
+                  <div class="quick-icon">+</div>
+                  <div>
+                    <strong>Ny artikkel</strong>
+                    <small>Start å skrive nytt innhold</small>
+                  </div>
+                </a>
+                <a class="quick-action">
+                  <div class="quick-icon accent">🗓</div>
+                  <div>
+                    <strong>Nytt arrangement</strong>
+                    <small>Legg til samling eller kurs</small>
+                  </div>
+                </a>
+                <a class="quick-action">
+                  <div class="quick-icon">📍</div>
+                  <div>
+                    <strong>Nytt behandlingssted</strong>
+                    <small>Klinikk eller støttegruppe</small>
+                  </div>
+                </a>
+                <a class="quick-action">
+                  <div class="quick-icon">📥</div>
+                  <div>
+                    <strong>Last opp ressurs</strong>
+                    <small>PDF, video eller arbeidsark</small>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW: ARTICLES ============ -->
+    <div class="view" id="view-articles">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Artikler</h1>
+            <p>128 publiserte · 17 utkast · 3 til gjennomgang</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary">Eksporter</button>
+            <button class="btn btn-primary" onclick="showView('editor')">+ Ny artikkel</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-input">
+            🔍 <input placeholder="Søk etter tittel, forfatter, tema..." />
+          </div>
+          <button class="filter-pill active">Alle</button>
+          <button class="filter-pill">Publisert</button>
+          <button class="filter-pill">Utkast</button>
+          <button class="filter-pill">Til gjennomgang</button>
+          <button class="filter-pill">Planlagt</button>
+        </div>
+
+        <div class="table">
+          <div class="table-head">
+            <div>Tittel</div>
+            <div>Status</div>
+            <div>Forfatter</div>
+            <div>Målgruppe</div>
+            <div>Oppdatert</div>
+            <div></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Veien til utredning — trinn for trinn<small>Detaljert gjennomgang av henvisningsprosessen</small></div>
+            <div><span class="status-badge status-published">Publisert</span></div>
+            <div>Christin S.</div>
+            <div class="audience-tags"><span class="aud-tag aud-vok">Voksen</span></div>
+            <div>For 2 timer siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Når barnet ditt forteller<small>Veiledning til foreldre og foresatte</small></div>
+            <div><span class="status-badge status-published">Publisert</span></div>
+            <div>Eivind K.</div>
+            <div class="audience-tags"><span class="aud-tag aud-par">Pårørende</span></div>
+            <div>12 min siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Hormonbehandling — hva, når, hvorfor<small>Oversikt over typer, tidslinje og bivirkninger</small></div>
+            <div><span class="status-badge status-review">Til gjennomgang</span></div>
+            <div>Mikael B.</div>
+            <div class="audience-tags"><span class="aud-tag aud-vok">Voksen</span></div>
+            <div>I går</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Tre myter om kjønnsinkongruens<small>Faktabasert oppklaring av vanlige misforståelser</small></div>
+            <div><span class="status-badge status-draft">Utkast</span></div>
+            <div>Astrid S.</div>
+            <div class="audience-tags"><span class="aud-tag aud-vok">Voksen</span><span class="aud-tag aud-par">Pårør.</span></div>
+            <div>2 dager siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Skole og hverdag — dine rettigheter<small>Hva skolen kan hjelpe med, og hva du har krav på</small></div>
+            <div><span class="status-badge status-published">Publisert</span></div>
+            <div>Henrik T.</div>
+            <div class="audience-tags"><span class="aud-tag aud-ung">Ung</span></div>
+            <div>3 dager siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Kliniske retningslinjer for fastleger<small>Praktisk veiledning for henvisning og første samtale</small></div>
+            <div><span class="status-badge status-published">Publisert</span></div>
+            <div>Dr. Kari N.</div>
+            <div class="audience-tags"><span class="aud-tag aud-fag">Fagperson</span></div>
+            <div>4 dager siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Hva er kjønnsinkongruens?<small>En innføring i begreper og forståelse</small></div>
+            <div><span class="status-badge status-scheduled">Planlagt 12. mai</span></div>
+            <div>Christin S.</div>
+            <div class="audience-tags"><span class="aud-tag aud-ung">Ung</span><span class="aud-tag aud-vok">Voksen</span></div>
+            <div>5 dager siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" onclick="showView('editor')">
+            <div class="row-title">Pasientrettigheter og klageadgang<small>Hva du har krav på — og hvordan du klager</small></div>
+            <div><span class="status-badge status-published">Publisert</span></div>
+            <div>Eivind K.</div>
+            <div class="audience-tags"><span class="aud-tag aud-vok">Voksen</span></div>
+            <div>1 uke siden</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW: EDITOR ============ -->
+    <div class="view" id="view-editor">
+      <div class="content">
+        <div class="editor-layout">
+          <div class="editor-main">
+            <div class="editor-toolbar">
+              <select class="tb-select">
+                <option>Brødtekst</option>
+                <option>Overskrift 1</option>
+                <option>Overskrift 2</option>
+                <option>Sitat</option>
+              </select>
+              <div class="tb-sep"></div>
+              <button class="tb-btn active" title="Fet (⌘B)"><strong>B</strong></button>
+              <button class="tb-btn" title="Kursiv (⌘I)"><em>I</em></button>
+              <button class="tb-btn" title="Understreket"><u>U</u></button>
+              <button class="tb-btn" title="Gjennomstreket"><s>S</s></button>
+              <div class="tb-sep"></div>
+              <button class="tb-btn" title="Lenke">🔗</button>
+              <button class="tb-btn" title="Bilde">🖼</button>
+              <button class="tb-btn" title="Video">▶</button>
+              <button class="tb-btn" title="Sitatblokk">"</button>
+              <div class="tb-sep"></div>
+              <button class="tb-btn" title="Punktliste">•</button>
+              <button class="tb-btn" title="Nummerert liste">1.</button>
+              <div class="tb-sep"></div>
+              <button class="tb-btn" title="Angre">↶</button>
+              <button class="tb-btn" title="Gjør om">↷</button>
+            </div>
+
+            <div class="editor-body">
+              <input class="editor-title" placeholder="Skriv en tittel..." value="Veien til utredning — trinn for trinn" />
+              <div class="editor-slug">
+                <span>hbrs.no/artikler/</span>
+                <input value="veien-til-utredning-trinn-for-trinn" />
+                <button class="btn-sm btn-ghost" style="padding: 2px 8px;">Endre</button>
+              </div>
+              <textarea class="editor-ingress" rows="2" placeholder="Skriv en kort ingress...">Fra første samtale med fastlegen, til innkalling fra spesialisthelsetjenesten. Slik foregår en utredning i Norge i 2026 — og hva du har krav på underveis.</textarea>
+
+              <div class="editor-content" contenteditable="true">
+                <h2>Steg 1: Snakk med fastlegen din</h2>
+                <p>Det første steget er å bestille time hos fastlegen og forklare at du ønsker en henvisning knyttet til kjønnsinkongruens. Du trenger ikke å forberede noe spesielt — fastlegen din kjenner deg, og samtalen handler om å åpne en dør, ikke å levere et ferdig svar.</p>
+                <p>Hvis fastlegen din ikke har erfaring med temaet, kan du peke dem til de <a>kliniske retningslinjene fra HBRS</a> og <a>Helsedirektoratets oppdaterte anbefalinger</a>.</p>
+
+                <h2>Steg 2: Henvisning blir sendt</h2>
+                <p>Fastlegen skriver en henvisning til Nasjonal behandlingstjeneste for kjønnsinkongruens (NBTK) ved Oslo universitetssykehus, eller til en regional kompetansetjeneste avhengig av hvor du bor.</p>
+
+                <blockquote>"Jeg trodde jeg måtte ha alle svarene før jeg gikk til fastlegen. Det måtte jeg ikke. Det viktigste var bare å komme i gang." — Mari, 27 år</blockquote>
+
+                <h2>Steg 3: Du får svar på henvisningen</h2>
+                <p>Innen ti virkedager skal du ha fått skriftlig beskjed om henvisningen er akseptert. Hvis ja: du settes på venteliste. Hvis nei: du har rett til en begrunnelse og kan klage.</p>
+
+                <h3>Hva har du krav på underveis?</h3>
+                <ul>
+                  <li>Vurdering innen 10 virkedager</li>
+                  <li>Begrunnelse hvis henvisningen avslås</li>
+                  <li>Rett til ny vurdering hos andre helseforetak</li>
+                  <li>Fritt behandlingsvalg i enkelte tilfeller</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="editor-footer">
+              <div class="editor-footer-left">
+                <span class="dot"></span> Auto-lagret for 4 sekunder siden
+              </div>
+              <div class="editor-footer-actions">
+                <button class="btn btn-ghost">Forhåndsvis</button>
+                <button class="btn btn-secondary">Lagre utkast</button>
+                <button class="btn btn-primary" onclick="publishToast()">Publiser</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="editor-sidebar">
+            <div class="es-card">
+              <h4>Status</h4>
+              <div class="es-status-row">
+                <div class="es-status-pill">Utkast</div>
+                <div class="es-status-pill active">Publisert</div>
+                <div class="es-status-pill">Planlagt</div>
+              </div>
+              <div class="es-meta">
+                Publisert <strong>3. mai 2026</strong> kl. 14:22<br/>
+                Sist oppdatert: <strong>For 2 timer siden</strong>
+              </div>
+            </div>
+
+            <div class="es-card">
+              <h4>Forhåndsbilde</h4>
+              <div class="es-image-upload">
+                + Dra og slipp bilde, eller klikk for å bla
+                <div style="margin-top: 4px; font-size: 10px;">PNG, JPG opptil 5 MB</div>
+              </div>
+            </div>
+
+            <div class="es-card">
+              <h4>Klassifisering</h4>
+              <div class="es-field">
+                <label>Målgruppe</label>
+                <div class="es-checkbox-list">
+                  <span class="es-checkbox">Ung</span>
+                  <span class="es-checkbox checked">Voksen</span>
+                  <span class="es-checkbox">Pårørende</span>
+                  <span class="es-checkbox">Fagperson</span>
+                </div>
+              </div>
+              <div class="es-field">
+                <label>Tema</label>
+                <select class="tb-select" style="width: 100%; padding: 6px 10px; border: 1px solid var(--c-neutral-200);">
+                  <option>Henvisning og utredning</option>
+                  <option>Grunnleggende</option>
+                  <option>Behandling</option>
+                  <option>Rettigheter</option>
+                </select>
+              </div>
+              <div class="es-field">
+                <label>Forfatter</label>
+                <select class="tb-select" style="width: 100%; padding: 6px 10px; border: 1px solid var(--c-neutral-200);">
+                  <option>Christin Sandvik</option>
+                  <option>Eivind Kvalheim</option>
+                  <option>Astrid Sørensen</option>
+                  <option>Mikael Bjerkeli</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="es-card">
+              <h4>Versjonshistorikk</h4>
+              <div class="es-version-item">
+                <div>
+                  <span>Du publiserte</span><br/>
+                  <time>For 2 timer siden</time>
+                </div>
+                <button>Vis</button>
+              </div>
+              <div class="es-version-item">
+                <div>
+                  <span>Christin S. redigerte</span><br/>
+                  <time>I går · 15:30</time>
+                </div>
+                <button>Gjenopprett</button>
+              </div>
+              <div class="es-version-item">
+                <div>
+                  <span>Astrid S. redigerte</span><br/>
+                  <time>3 dager siden</time>
+                </div>
+                <button>Gjenopprett</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW: USERS ============ -->
+    <div class="view" id="view-users">
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Brukere</h1>
+            <p>9 aktive · 2 invitert</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary">+ Inviter bruker</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-input">
+            🔍 <input placeholder="Søk etter navn eller e-post..." />
+          </div>
+          <button class="filter-pill active">Alle</button>
+          <button class="filter-pill">Administrator</button>
+          <button class="filter-pill">Redaktør</button>
+          <button class="filter-pill">Bidragsyter</button>
+        </div>
+
+        <div class="table user-table">
+          <div class="table-head">
+            <div></div>
+            <div>Navn</div>
+            <div>E-post</div>
+            <div>Rolle</div>
+            <div>Sist innlogget</div>
+            <div>2FA</div>
+            <div></div>
+          </div>
+
+          <div class="table-row">
+            <div><div class="user-avatar" style="background: var(--c-primary-700);">CS</div></div>
+            <div class="row-title">Christin Sandvik<small>Daglig leder</small></div>
+            <div>christin@hbrs.no</div>
+            <div><span class="role-badge admin">Administrator</span></div>
+            <div>Nå (online)</div>
+            <div>✓</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row">
+            <div><div class="user-avatar" style="background: var(--c-accent-500);">EK</div></div>
+            <div class="row-title">Eivind Kvalheim<small>Fagansvarlig</small></div>
+            <div>eivind@hbrs.no</div>
+            <div><span class="role-badge editor">Redaktør</span></div>
+            <div>For 12 min siden</div>
+            <div>✓</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row">
+            <div><div class="user-avatar" style="background: #C97B9E;">AS</div></div>
+            <div class="row-title">Astrid Sørensen<small>Likeperson</small></div>
+            <div>astrid@hbrs.no</div>
+            <div><span class="role-badge editor">Redaktør</span></div>
+            <div>2 dager siden</div>
+            <div>✓</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row">
+            <div><div class="user-avatar" style="background: #5C7BA0;">MB</div></div>
+            <div class="row-title">Mikael Bjerkeli<small>Styreleder</small></div>
+            <div>mikael@hbrs.no</div>
+            <div><span class="role-badge admin">Administrator</span></div>
+            <div>I går</div>
+            <div>✓</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row">
+            <div><div class="user-avatar" style="background: var(--c-primary-500);">KN</div></div>
+            <div class="row-title">Dr. Kari Nilsen<small>Fagpanel</small></div>
+            <div>kari.nilsen@nbtk.no</div>
+            <div><span class="role-badge contributor">Bidragsyter</span></div>
+            <div>1 uke siden</div>
+            <div>—</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row">
+            <div><div class="user-avatar" style="background: var(--c-accent-700);">HT</div></div>
+            <div class="row-title">Henrik Tveit<small>Ungdomsansvarlig</small></div>
+            <div>henrik@hbrs.no</div>
+            <div><span class="role-badge editor">Redaktør</span></div>
+            <div>3 dager siden</div>
+            <div>✓</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+
+          <div class="table-row" style="opacity: 0.6;">
+            <div><div class="user-avatar" style="background: var(--c-neutral-300);">??</div></div>
+            <div class="row-title">Lars Vik<small>Invitert — ikke akseptert</small></div>
+            <div>lars.vik@hbrs.no</div>
+            <div><span class="role-badge contributor">Bidragsyter</span></div>
+            <div>Aldri</div>
+            <div>—</div>
+            <div class="row-actions"><button>⋯</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PLACEHOLDER VIEWS ============ -->
+    <div class="view" id="view-places">
+      <div class="content">
+        <div class="page-head">
+          <div><h1>Behandlingssteder</h1><p>14 oppføringer · 5 regioner</p></div>
+          <div class="page-actions"><button class="btn btn-primary">+ Nytt sted</button></div>
+        </div>
+        <div class="panel" style="padding: var(--s-12); text-align: center;">
+          <p style="color: var(--c-neutral-500); font-size: var(--fs-sm);">Listevisning kommer på samme måte som artikler. Hver oppføring: navn, adresse, region, kategori (offentlig/frivillig), kontaktinfo, henvisningsrutiner.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-events">
+      <div class="content">
+        <div class="page-head">
+          <div><h1>Arrangementer</h1><p>23 oppføringer · 5 denne måneden</p></div>
+          <div class="page-actions"><button class="btn btn-primary">+ Nytt arrangement</button></div>
+        </div>
+        <div class="panel" style="padding: var(--s-12); text-align: center;">
+          <p style="color: var(--c-neutral-500); font-size: var(--fs-sm);">Kalender- og listevisning med påmeldingsstatistikk, automatisk e-postbekreftelse, og synkronisering mot Microsoft 365 hvis ønsket.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-stories">
+      <div class="content">
+        <div class="page-head">
+          <div><h1>Historier</h1><p>31 publiserte · 4 til godkjenning</p></div>
+          <div class="page-actions"><button class="btn btn-primary">+ Ny historie</button></div>
+        </div>
+        <div class="panel" style="padding: var(--s-12); text-align: center;">
+          <p style="color: var(--c-neutral-500); font-size: var(--fs-sm);">Innsendte historier — fra anonyme bidragsytere, med moderasjonsflyt og samtykke-håndtering før publisering.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-resources">
+      <div class="content">
+        <div class="page-head">
+          <div><h1>Ressurser</h1><p>87 oppføringer · PDF, video, arbeidsark</p></div>
+          <div class="page-actions"><button class="btn btn-primary">+ Last opp ressurs</button></div>
+        </div>
+        <div class="panel" style="padding: var(--s-12); text-align: center;">
+          <p style="color: var(--c-neutral-500); font-size: var(--fs-sm);">Mediabibliotek med PDF, video, arbeidsark — koblet direkte til Cloudflare R2 for sikker EU-hosting.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-media">
+      <div class="content">
+        <div class="page-head">
+          <div><h1>Mediabibliotek</h1><p>342 filer · 1.2 GB brukt</p></div>
+          <div class="page-actions"><button class="btn btn-primary">+ Last opp</button></div>
+        </div>
+        <div class="panel" style="padding: var(--s-12); text-align: center;">
+          <p style="color: var(--c-neutral-500); font-size: var(--fs-sm);">Sentralt sted for alle bilder og filer — søk, alt-tekster for tilgjengelighet, automatiske størrelser for ulike enheter.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-settings">
+      <div class="content">
+        <div class="page-head">
+          <div><h1>Innstillinger</h1><p>Profil, sikkerhet, varsler, nettside</p></div>
+        </div>
+        <div class="panel" style="padding: var(--s-12); text-align: center;">
+          <p style="color: var(--c-neutral-500); font-size: var(--fs-sm);">Profil, passord, to-faktor, varslingsinnstillinger, og nettside-konfigurasjon (logo, footer, retningslinjer, GDPR-tekst).</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">Artikkelen er publisert</div>
+
+<script>
+  function login() {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').classList.add('active');
+  }
+  function logout() {
+    if (confirm('Logg ut?')) {
+      document.getElementById('app').classList.remove('active');
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+  }
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('view-' + id);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    const link = document.querySelector(`.sidebar-link[data-view="${id}"]`);
+    if (link) link.classList.add('active');
+    // Update breadcrumb
+    const titles = {
+      dashboard: 'Dashboard',
+      articles: 'Artikler',
+      editor: 'Artikler · Veien til utredning',
+      places: 'Behandlingssteder',
+      events: 'Arrangementer',
+      stories: 'Historier',
+      resources: 'Ressurser',
+      media: 'Mediabibliotek',
+      users: 'Brukere',
+      settings: 'Innstillinger',
+    };
+    const bc = document.getElementById('breadcrumb');
+    if (id === 'editor') {
+      bc.innerHTML = `<a onclick="showView('dashboard')">HBRS Portal</a> <span class="sep">›</span> <a onclick="showView('articles')">Artikler</a> <span class="sep">›</span> <strong>Veien til utredning</strong>`;
+    } else {
+      bc.innerHTML = `<a onclick="showView('dashboard')">HBRS Portal</a> <span class="sep">›</span> <strong>${titles[id] || id}</strong>`;
+    }
+    window.scrollTo(0, 0);
+  }
+  function publishToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  // Toggle target audience checkboxes
+  document.querySelectorAll('.es-checkbox').forEach(c => {
+    c.addEventListener('click', () => c.classList.toggle('checked'));
+  });
+  // Status pills (Utkast/Publisert/Planlagt)
+  document.querySelectorAll('.es-status-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      p.parentNode.querySelectorAll('.es-status-pill').forEach(s => s.classList.remove('active'));
+      p.classList.add('active');
+    });
+  });
+  // Filter pills
+  document.querySelectorAll('.filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      p.parentNode.querySelectorAll('.filter-pill').forEach(s => s.classList.remove('active'));
+      p.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
